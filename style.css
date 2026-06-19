@@ -1,0 +1,555 @@
+/* ====== (1) RESET + BASE ======= */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF7F2;
+    color: #18233A;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: 0.3s ease;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+/* =(1)= */
+
+
+/** ======= (2) LAYOUT LAYER (Header + Footer + Page structure) ======= **/
+  header {
+    padding: 20px 40px;
+    background-color: #18233A;
+    color: #FAF7F2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  footer {
+    width: 100%;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    background-color: #FAF7F2;
+    color: #18233A;
+    border-top: 1px solid #ddd;
+    font-size: 14px;
+  }
+
+  nav a {
+    color: #FAF7F2;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease, 
+      color 0.2s ease;
+  }
+
+  nav a:hover{
+    background-color: rgba(217,124,168,0.18);
+    color: #FAF7F2;
+  }
+
+  main {
+    padding:0;
+    flex: 1;
+  }
+
+  section:not(.hero) {
+    padding: 40px;
+    font-weight: 700;
+  }
+/* =(2)= */
+
+
+/** ========== (3) COMPONENTS STSTEM ========== **/
+  .addressH2 h2 {
+    text-align: center;
+    font-weight: 800;
+    color: #18233A;
+    margin: 30px 0;
+  }
+
+  /** Cards **/
+    .cardGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding: 40px;
+    }
+    .card {
+      background: #FAF7F2;
+      border: 1px solid #e6e0d8;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .card p {
+      margin:0;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    .card a {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: transparent;
+      color: #18233A;
+      border: 1px solid #e6e0d8;
+      margin-top: 12px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      overflow: hidden;
+    }
+    .card a:hover {
+      background: #18233A;
+      color: #FAF7F2;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+  /**/
+
+  /** Buttons **/
+    .btn {
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      background-color: #18233A;
+      color: #FAF7F2;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .readMoreBtn {
+      background: none;
+      border: none;
+      color: #d97ca8;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 5px;
+      align-self: flex-start;
+      display: inline-block;
+    }
+    .readMoreBtn:hover {
+      text-decoration: underline;
+    }
+    
+    /**** Theme Button ****/
+      .themeSection {
+        display: flex;
+        justify-content: flex-end;
+        padding: 20px 40px;
+      }
+
+      #themeBtn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    /****/
+  /**/
+
+  /** Social Links **/
+    .socialLinks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .socialLinks a {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #18233A;
+      color: #FAF7F2;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .socialLinks a:hover {
+      background: #d97ca8;
+      color: #18233A;
+    }
+  /**/
+
+  /** Page Specific **/
+    .hero {
+      margin: 0;
+      background-color: #18233A;
+      color: #FAF7F2;
+      width: 100%;
+      padding: 90px 40px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .hero h2 {
+      font-size: 32px;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.7;
+    }
+    .hero a {
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: #d97ca8;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+    .hero a:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+  /* == */
+
+  /** Profile (Page Component) **/
+    .profileSection {
+      margin: 40px auto;
+      text-align: center;
+      padding: 30px;
+      background-color: #FAF7F2;
+    }
+    .profileSection h2{
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .profileRole {
+      color: #666;
+      margin-bottom: 15px;
+      margin-top: 6px;
+    }
+    .profileImage {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 15px;
+      margin-bottom: 15px;
+      border: 3px solid #d97ca8;
+    }
+  /**/
+
+  /** Blog (Page Component) **/
+    article {
+      background: #FAF7F2;
+      border: 1px solid #e6e0d8;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .articleText {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.75;
+      font-weight: 400;
+      margin-bottom: 10px;
+      max-height: 30px;
+      overflow: hidden;
+    }
+    section article {
+      background: #FAF7F2;
+      border: 1px solid #e6e0d8;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    article h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #18233A;
+      margin: 0;
+    }
+    article time {
+      font-size: 12px;
+      color: #9a9a9a;
+      display: block;
+      margin-bottom: 10px;
+    }
+  /**/
+
+  /** Cotact Page **/
+    #contactForm {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .formRow {
+      display: flex;
+      gap: 10px;
+    }
+    #contactForm input, #contactForm textarea {
+      padding: 10px 12px;
+      border: 1px solid #e6e0d8;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      width: 100%;
+    }
+    #message {
+      min-height: 140px;
+      resize: vertical;
+    }
+    #contactForm button {
+      padding: 10px 14px;
+      background-color: #18233A;
+      color: #FAF7F2;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: 0.2s;
+    }
+    #contactForm button:hover {
+      opacity: 0.9;
+    }
+  /**/
+
+  /** Calculator Page **/
+  #display {
+    max-width: 320px;
+    margin: 30px auto 10px;
+    padding: 18px 20px;
+    background: #e5e7eb;
+    color: #18233A;
+    font-size: 28px;
+    text-align: right;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 2px solid #2a3446;
+    box-shadow:
+      inset 0 0 8px rgba(0, 0, 0, 0.15),
+      inset 0 2px 4px rgba(0, 0, 0, 0.08),
+      0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  .calculator {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  .calcGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 10px;
+  }
+  .calcBtn, #equalBtn, #clearBtn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #18233A;
+    color: #FAF7F2;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-size: 16px;
+  }
+  .calcBtn, #equalBtn, #clearBtn {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #18233A;
+    color: #FAF7F2;
+    transition: 0.2s;
+  }
+  .calcBtn:hover, #equalBtn:hover, #clearBtn:hover {
+    background: #d97ca8;
+    color: #18233A;
+    transform: scale(1.05);
+    opacity: 0.9;  }
+  .calcGrid {
+    max-width: 320px;
+    margin: 0 auto 40px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  #clearBtn {
+    grid-column: span 4;
+  }
+  /**/
+
+  /** Cards content **/
+    .cardIcon{
+      font-size:24px;
+      color:#d97ca8;
+      margin-bottom:8px;
+    }
+    .cardDesc {
+      font-size: 14px;
+      font-weight: 400;
+      color: #666;
+      margin: 0;
+      margin-top:1.6;
+    }
+  /**/
+
+  /** Cart Bar **/
+    .cartBar {
+      max-width: 600px;
+      margin: 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 12px 16px;
+      border: 1px solid #e6e0d8;
+      border-radius: 10px;
+      background: #FAF7F2;
+    }
+    #cartResetBtn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #18233A;
+      color: #FAF7F2;
+      transition: 0.2s;
+    }
+    #cartResetBtn:hover {
+      background: #d97ca8;
+      color: #18233A;
+    }
+    .cartAddBtn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #18233A;
+      color: #FAF7F2;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cartAddBtn:hover {
+      background: #d97ca8;
+      color: #18233A;
+    }
+  /**/
+
+  /** DARK MODE **/
+    body.dark {
+      background-color: #18233A;
+      color: #FAF7F2;
+    }
+    body.dark .profileSection {
+      background-color: #18233A;
+      color: #FAF7F2;
+    }
+    body.dark .profileSection {
+      background-color: transparent;
+    }
+    body.dark .profileSection h2,
+    body.dark .profileSection p, body.dark h2 {
+      color: #FAF7F2;
+    }
+    body.dark footer {
+      background-color: #18233A;
+      color: #FAF7F2;
+      border-top: 1px solid #333;
+    }
+  /**/
+/* =(3)= */
+
+
+/** ========== (4) RESPONSIVE ========== **/
+  @media (max-width: 850px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    header h1{
+      white-space: nowrap;
+    }
+    
+    nav {
+      justify-content: center;
+      flex-wrap: nowrap;
+    }
+
+    .cardGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px){
+    footer{
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .formRow {
+      flex-direction: column;
+    }
+
+    #contactForm button {
+      align-self: stretch;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .calcGrid {
+      max-width: 100%;
+      padding: 0 20px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+/* =(4)= */
